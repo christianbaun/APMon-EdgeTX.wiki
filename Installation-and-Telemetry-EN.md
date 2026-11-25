@@ -35,11 +35,23 @@ The stream groups can contain additional messages. The table lists the ones that
 4. **Optional SYS → Tools:** The ZIPs on [`main`](https://github.com/christianbaun/APMon-EdgeTX/tree/main) include `/SCRIPTS/TOOLS/APMon.lua`. The original v1.0.0 release downloads do not. With a package that includes it, open **SYS → Tools → APMon** with the intended model active. Use it for bench tests only. EdgeTX suspends other Lua scripts, including Lua mixers, while the tool is open. Use the model's telemetry screen or widget for background monitoring.
 5. Open **APMon menu → Telemetry diagnostics → Setup check**. On SW press **ENTER** to open the menu. On COLOR select **Menu** or press **ENTER** from the interactive view. The check shows configured names, detected or accepted sources, and a next step when a reading is missing, invalid or stale.
 
+**Successful discovery on the RadioMaster Zorro.** The EdgeTX list now shows `Ptch` and `Roll` in radians and battery data as `RxBt`, `Curr`, `Capa` and `Bat%`. Select **Stop** after discovery. In this capture `Sats` is `0`, so a GPS fix is not expected yet.
+
+| Attitude sensors | Battery sensors |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/edgetx-sw-zorro-telemetry-attitude-en-2026-11-25-203549.png" width="384" alt="EdgeTX telemetry on the Zorro showing Ptch and Roll in radians"> | <img src="https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/edgetx-sw-zorro-telemetry-discovery-en-2026-11-25-203559.png" width="384" alt="EdgeTX discovery on the Zorro showing RxBt, Curr, Capa and Bat percent"> |
+
+[Optional launch from SYS → Tools on the RadioMaster Zorro](https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/edgetx-sw-zorro-tools-en-2026-11-25-112609.png).
+
 **Setup check examples (APMon v0.9.0).** These two radios are receiving GPS status from ELRS, but only the GX12 has a 3D fix. The GX15 reports **No fix** and suggests waiting. The page numbers and layout can differ in v1.0.0.
 
 | GX12 (SW): 3D fix | GX15 (COLOR): waiting for a fix |
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.0.0/images/screenshots/apmon-sw-gx12-setup-check-en-v0.9.0-2026-11-23-091740.png" width="384" alt="GX12 setup check showing a 3D fix from ELRS MAVLink"> | ![GX15 setup check showing No fix and advising the user to wait](https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.0.0/images/screenshots/apmon-color-gx15-setup-check-en-v0.9.0-2026-11-23-091150.png) |
+
+**Setup check on the RadioMaster Zorro (APMon v1.0.0).** Here APMon shows `RQly` as both the configured name and the accepted live source.
+
+<img src="https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-sw-zorro-setup-check-rc-link-en-v1.0.0-2026-11-25-204226.png" width="384" alt="Zorro setup check showing configured and accepted source RQly">
 
 ## 3. Which data APMon uses
 

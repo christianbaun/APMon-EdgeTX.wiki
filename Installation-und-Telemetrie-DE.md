@@ -35,11 +35,23 @@ Die Gruppen können weitere Nachrichten enthalten. Die Tabelle nennt die für di
 4. **Optional SYS → Tools:** Die ZIPs auf [`main`](https://github.com/christianbaun/APMon-EdgeTX/tree/main) enthalten `/SCRIPTS/TOOLS/APMon.lua`. In den ursprünglichen v1.0.0-Release-Downloads fehlt die Datei. Mit einem Paket, das sie enthält, bei aktivem Modell **SYS → Tools → APMon** öffnen. Nur für Bodentests nutzen. EdgeTX setzt dabei andere Lua-Skripte einschließlich Lua-Mischerskripten aus. Für Hintergrundüberwachung die Telemetrieseite des Modells bzw. das Widget verwenden.
 5. **APMon-Menü → Telemetrie-Diagnose → Einrichtungscheck** öffnen. Auf SW das Menü mit **ENTER** öffnen, auf COLOR in der interaktiven Ansicht über **Menü** oder **ENTER**. Der Check zeigt konfigurierte Namen, erkannte oder akzeptierte Quellen und Hinweise bei fehlenden, ungültigen oder veralteten Werten.
 
+**Erfolgreiche Sensorsuche auf der RadioMaster Zorro.** Die englische EdgeTX-Liste zeigt jetzt `Ptch` und `Roll` in Radiant und Akkudaten als `RxBt`, `Curr`, `Capa` und `Bat%`. Danach die Suche mit **Stop** beenden. In dieser Aufnahme steht `Sats` noch auf `0`, daher ist noch kein GPS-Fix zu erwarten.
+
+| Lagesensoren | Akkusensoren |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/edgetx-sw-zorro-telemetry-attitude-en-2026-11-25-203549.png" width="384" alt="Englische EdgeTX-Telemetrie der Zorro mit Ptch und Roll in Radiant"> | <img src="https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/edgetx-sw-zorro-telemetry-discovery-en-2026-11-25-203559.png" width="384" alt="Englische EdgeTX-Sensorsuche auf der Zorro mit RxBt, Curr, Capa und Akkuprozent"> |
+
+[Optionaler Einstieg über SYS → Tools auf der RadioMaster Zorro](https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/edgetx-sw-zorro-tools-en-2026-11-25-112609.png).
+
 **Beispiele aus dem Einrichtungscheck (APMon v0.9.0).** Beide Sender erhalten den GPS-Status von ELRS, aber nur die GX12 zeigt einen 3D-Fix. Die GX15 meldet **Kein Fix** und empfiehlt zu warten. Seitennummern und Layout können in v1.0.0 abweichen.
 
 | GX12 (SW): 3D-Fix | GX15 (COLOR): wartet auf einen Fix |
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.0.0/images/screenshots/apmon-sw-gx12-setup-check-de-v0.9.0-2026-11-23-091818.png" width="384" alt="Einrichtungscheck auf der GX12 mit 3D-Fix von ELRS MAVLink"> | ![Einrichtungscheck auf der GX15 ohne Fix mit Hinweis zum Warten](https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.0.0/images/screenshots/apmon-color-gx15-setup-check-de-v0.9.0-2026-11-23-091228.png) |
+
+**Einrichtungscheck auf der RadioMaster Zorro (APMon v1.0.0).** Hier zeigt APMon `RxBt` sowohl als konfigurierten Namen als auch als akzeptierte Quelle für die Akkuspannung.
+
+<img src="https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-sw-zorro-setup-check-voltage-de-v1.0.0-2026-11-25-204255.png" width="384" alt="Einrichtungscheck auf der Zorro mit RxBt als konfigurierter und akzeptierter Quelle">
 
 ## 3. Welche Daten APMon nutzt
 
