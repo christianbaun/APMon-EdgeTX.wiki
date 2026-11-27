@@ -14,11 +14,11 @@ Unter **APMon → Telemetrie-Diagnose → Einrichtungscheck** beginnen. Ab APMon
 | FC-Status in ArduPilot fehlt oder ist veraltet | Profil **ArduPilot**, ELRS MAVLink und ArduPilot-Passthrough prüfen. Nach einem Neustart ohne Bodenstation erneut testen. Andere Leser der CRSF-Rohdaten wie Yaapu oder das ELRS-Konfigurationstool für den Test schließen. |
 | FC-Status, FC-Text oder Armed-Bilanz in Betaflight nicht verfügbar | Das ist erwartetes Verhalten. Das Profil liest Standardsensoren und leitet Armed-Status oder FC-Meldungen nicht aus Modustext oder Schalterstellungen ab. |
 
-Zwei Beispiele mit **APMon 1.2.0 auf der GX15**. Im Betaflight-Beispiel fehlen akzeptierte FC-Sensorwerte. Im ArduPilot-Beispiel sind die Basiswerte vorhanden. Das ist keine Flugfreigabe. Beide Aufnahmen zeigen die englische Oberfläche.
+Zwei Beispiele mit **APMon 1.2.0**: die GX15 mit Farbdisplay und die GX12 mit Schwarzweißdisplay. Im Betaflight-Beispiel fehlen akzeptierte FC-Sensorwerte. Im ArduPilot-Beispiel sind die Basiswerte vorhanden. Das ist keine Flugfreigabe. Beide Aufnahmen zeigen die englische Oberfläche.
 
-| Betaflight: EdgeTX-Sensorliste prüfen | ArduPilot: Basiswerte vorhanden |
+| GX15 Betaflight: EdgeTX-Sensorliste prüfen | GX12 ArduPilot: Basiswerte vorhanden |
 | --- | --- |
-| ![Betaflight-Einrichtungscheck ohne FC-Sensorwerte und mit Hinweis auf die EdgeTX-Sensorliste](https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-color-gx15-setup-check-next-step-betaflight-en-v1.2.0-2026-11-27-120319.png) | ![ArduPilot-Einrichtungscheck mit vorhandenen Basiswerten und dem Hinweis, bei Bedarf die Details zu prüfen](https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-color-gx15-setup-check-next-step-ardupilot-en-v1.2.0-2026-11-27-120611.png) |
+| ![Betaflight-Einrichtungscheck ohne FC-Sensorwerte und mit Hinweis auf die EdgeTX-Sensorliste](https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-color-gx15-setup-check-next-step-betaflight-en-v1.2.0-2026-11-27-120319.png) | <img src="https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-sw-gx12-setup-check-next-step-ardupilot-en-v1.2.0-2026-11-27-121736.png" width="384" alt="ArduPilot-Einrichtungscheck auf der GX12 mit vorhandenen Basiswerten und Hinweis auf die Detailseiten"> |
 
 Die EdgeTX-Seite **Telemetrie** grenzt den Fehler ein: Fehlt dort ein aktueller FC-Wert, helfen andere APMon-Aliasse nicht. Wenn EdgeTX ihn zeigt, in der [Sensorreferenz](https://github.com/christianbaun/APMon-EdgeTX/wiki/Sensorreferenz-DE) nachschauen, wie APMon ihn interpretiert.
 
