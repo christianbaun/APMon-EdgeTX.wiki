@@ -47,9 +47,9 @@ The stream groups can contain additional messages. The table lists the ones that
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.0.0/images/screenshots/apmon-sw-gx12-setup-check-en-v0.9.0-2026-11-23-091740.png" width="384" alt="GX12 setup check showing a 3D fix from ELRS MAVLink"> | ![GX15 setup check showing No fix and advising the user to wait](https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.0.0/images/screenshots/apmon-color-gx15-setup-check-en-v0.9.0-2026-11-23-091150.png) |
 
-**Setup check on the RadioMaster Zorro (APMon v1.0.0).** Here APMon shows `RQly` as both the configured name and the accepted live source.
+**Next step on the TX16S MK3 (APMon v1.2.0).** The ArduPilot profile has basic readings available, so APMon suggests checking the detail pages only as needed. This is not a flight-readiness check.
 
-<img src="https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-sw-zorro-setup-check-rc-link-en-v1.0.0-2026-11-25-204226.png" width="384" alt="Zorro setup check showing configured and accepted source RQly">
+<img src="https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-color-tx16s-mk3-setup-check-next-step-ardupilot-en-v1.2.0-2026-11-27-122512.png" width="580" alt="TX16S MK3 showing basic ArduPilot readings available and suggesting details as needed">
 
 ## 3. Which data APMon uses
 

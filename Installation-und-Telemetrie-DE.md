@@ -47,9 +47,9 @@ Die Gruppen können weitere Nachrichten enthalten. Die Tabelle nennt die für di
 | --- | --- |
 | <img src="https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.0.0/images/screenshots/apmon-sw-gx12-setup-check-de-v0.9.0-2026-11-23-091818.png" width="384" alt="Einrichtungscheck auf der GX12 mit 3D-Fix von ELRS MAVLink"> | ![Einrichtungscheck auf der GX15 ohne Fix mit Hinweis zum Warten](https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.0.0/images/screenshots/apmon-color-gx15-setup-check-de-v0.9.0-2026-11-23-091228.png) |
 
-**Einrichtungscheck auf der RadioMaster Zorro (APMon v1.0.0).** Hier zeigt APMon `RxBt` sowohl als konfigurierten Namen als auch als akzeptierte Quelle für die Akkuspannung.
+**Nächster Schritt auf der TX16S MK3 (APMon v1.2.0).** Die ArduPilot-Basiswerte liegen vor. APMon empfiehlt deshalb, die Detailseiten nur bei Bedarf zu prüfen. Das ist keine Flugfreigabe. Die Aufnahme zeigt die englische Oberfläche.
 
-<img src="https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-sw-zorro-setup-check-voltage-de-v1.0.0-2026-11-25-204255.png" width="384" alt="Einrichtungscheck auf der Zorro mit RxBt als konfigurierter und akzeptierter Quelle">
+<img src="https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-color-tx16s-mk3-setup-check-next-step-ardupilot-en-v1.2.0-2026-11-27-122512.png" width="580" alt="TX16S MK3 mit vorhandenen ArduPilot-Basiswerten und Hinweis auf die Detailseiten">
 
 ## 3. Welche Daten APMon nutzt
 
