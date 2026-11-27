@@ -1,8 +1,8 @@
-# APMon — Installation and telemetry setup
+# ArduPilot + ExpressLRS in MAVLink mode
 
 [Deutsch](https://github.com/christianbaun/APMon-EdgeTX/wiki/Installation-und-Telemetrie-DE)
 
-This guide covers **APMon 1.0.0, ArduPilot and ExpressLRS in MAVLink mode**. The reference setup is **EdgeTX 2.12.5 and ExpressLRS 4.1.0**. APMon runs on the radio, reads telemetry and does not change model or flight-controller settings. It is not a flight-readiness check.
+This guide covers **ArduPilot + ExpressLRS in MAVLink mode**. The reference setup is **EdgeTX 2.12.5 and ExpressLRS 4.1.0**. In APMon 1.1.0 and later, keep the **ArduPilot** profile active for this setup. For installation see [Quick start](https://github.com/christianbaun/APMon-EdgeTX/wiki/Quick-Start-EN). If you use Betaflight instead, see the [CRSF guide](https://github.com/christianbaun/APMon-EdgeTX/wiki/Betaflight-CRSF-EN). This page does not claim support for ArduPilot over direct CRSF.
 
 ## 1. Set up ArduPilot and ExpressLRS
 
@@ -30,10 +30,8 @@ The stream groups can contain additional messages. The table lists the ones that
 ## 2. Discover sensors and install APMon on the radio
 
 1. In EdgeTX, open **the intended model → Telemetry → Discover new sensors** while the FC and receiver are powered and linked. Wait for the sensors to appear, then stop discovery. Look for live `RQly`, `FM`, `Roll`, `Ptch` and battery data before opening APMon. Move the aircraft slightly on the bench to see whether `Roll` and `Ptch` update.
-2. Download [APMon-SW.zip or APMon-COLOR.zip](https://github.com/christianbaun/APMon-EdgeTX/releases/latest) from GitHub. Use SW for supported monochrome radios and COLOR for supported color radios. Back up a customized `/SCRIPTS/APMON/config.lua` before updating. Extract the complete ZIP **directly into the SD-card root**, not into an extra package folder. Remove stale `.luac` files for the APMon modules you updated, safely eject the card and restart the radio.
-3. **SW:** In the intended model, open **Model → Display**, set a telemetry screen to **Script → APMon**, then open that telemetry screen. **COLOR:** In **Screen settings → Setup widgets**, add APMon to a zone at least **440 × 252 px**. Open the widget in full screen to use its menu and HUD. With the EdgeTX **App mode** layout on 2.12.5, holding **ENTER** opens the widget in full screen.
-4. **Optional SYS → Tools:** The ZIPs on [`main`](https://github.com/christianbaun/APMon-EdgeTX/tree/main) include `/SCRIPTS/TOOLS/APMon.lua`. The original v1.0.0 release downloads do not. With a package that includes it, open **SYS → Tools → APMon** with the intended model active. Use it for bench tests only. EdgeTX suspends other Lua scripts, including Lua mixers, while the tool is open. Use the model's telemetry screen or widget for background monitoring.
-5. Open **APMon menu → Telemetry diagnostics → Setup check**. On SW press **ENTER** to open the menu. On COLOR select **Menu** or press **ENTER** from the interactive view. The check shows configured names, detected or accepted sources, and a next step when a reading is missing, invalid or stale.
+2. Follow the [radio quick start](https://github.com/christianbaun/APMon-EdgeTX/wiki/Quick-Start-EN) to install and open APMon. Keep **ArduPilot** as the selected flight controller profile.
+3. Open **APMon menu → Telemetry diagnostics → Setup check**. From APMon 1.2.0, page **1/9** shows the profile, a finding and the suggested **Next step**. The detail pages show configured names and detected or accepted sources. See [Troubleshooting](https://github.com/christianbaun/APMon-EdgeTX/wiki/Troubleshooting-EN) and the [sensor reference](https://github.com/christianbaun/APMon-EdgeTX/wiki/Sensor-Reference-EN).
 
 **Successful discovery on the RadioMaster Zorro.** The EdgeTX list now shows `Ptch` and `Roll` in radians and battery data as `RxBt`, `Curr`, `Capa` and `Bat%`. Select **Stop** after discovery. In this capture `Sats` is `0`, so a GPS fix is not expected yet.
 

@@ -1,0 +1,32 @@
+# Betaflight + ExpressLRS über CRSF
+
+[Wiki-Startseite](https://github.com/christianbaun/APMon-EdgeTX/wiki) · [English](https://github.com/christianbaun/APMon-EdgeTX/wiki/Betaflight-CRSF-EN)
+
+APMon liest Betaflights CRSF-Sensoren aus EdgeTX. Der getestete Aufbau nutzt einen per UART angeschlossenen ELRS-Empfänger und den Link-Modus **Normal**, nicht MAVLink. Akkuwerte, Flugmodus und Lage wurden mit APMon 1.1.0 auf RadioMaster GX12 und GX15 am Boden geprüft.
+
+## 1. Flight Controller und Empfänger einrichten
+
+1. FC-Einstellungen sichern und Propeller abnehmen. Einen Betaflight-Build mit **CRSF** verwenden. Wenn im Firmware-Flasher nur MAVLink ausgewählt war, kann CRSF im installierten Build fehlen.
+2. Beim externen UART-Empfänger unter **Ports** für den tatsächlich angeschlossenen UART **Serial RX** aktivieren. Unter **Receiver** **Serial (via UART) → CRSF** auswählen, **Telemetry** aktivieren und speichern. Auf diesem UART keinen separaten **Telemetry Output** für normales CRSF einstellen. Siehe [ExpressLRS-Anleitung zur FC-Einrichtung](https://www.expresslrs.org/quick-start/receivers/configuring-fc/).
+3. Im ExpressLRS-Tool **Link Mode → Normal** wählen. Prüfen, ob der Empfänger-UART auf **CRSF** steht und **Telem Ratio** nicht **Off** ist. `1:2` im Bild war die Testeinstellung, keine APMon-Vorgabe.
+
+<img src="https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.1.0/images/screenshots/edgetx-sw-gx12-elrs-normal-en-2026-11-26-210630.png" width="384" alt="Englisches ExpressLRS-Menü auf der GX12 mit Link-Modus Normal und Telemetriequote 1:2">
+
+## 2. Sensoren suchen und Profil wählen
+
+Im gewünschten EdgeTX-Modell **Modell → Telemetrie → Neue Sensoren suchen** öffnen. Bei eingeschaltetem FC und Empfänger nach `FM`, `RxBt`, `Roll` und `Ptch` schauen. Das Modell am Boden neigen und prüfen, ob die Lagewerte reagieren. Wenn nur `RQly` und weitere Funkwerte erscheinen, mit der [Telemetrie-Fehlersuche](https://github.com/christianbaun/APMon-EdgeTX/wiki/Fehlersuche-DE) beginnen.
+
+| EdgeTX auf der GX12: Akkuquellen | EdgeTX auf der GX12: Lage und Flugmodus |
+| --- | --- |
+| <img src="https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.1.0/images/screenshots/edgetx-sw-gx12-telemetry-battery-en-2026-11-26-210647.png" width="384" alt="Englisches EdgeTX-Menü mit RxBt, Curr, Capa und Akkustand"> | <img src="https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.1.0/images/screenshots/edgetx-sw-gx12-telemetry-attitude-en-2026-11-26-210651.png" width="384" alt="Englisches EdgeTX-Menü mit Ptch, Roll, Yaw und Flugmodus"> |
+
+[APMon installieren](https://github.com/christianbaun/APMon-EdgeTX/wiki/Schnellstart-DE) und **APMon → Flugcontroller → Betaflight** wählen. Beispiele: [Profilwahl auf der GX15](https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.1.0/images/screenshots/apmon-color-gx15-fc-profile-betaflight-en-v1.1.0-2026-11-26-214113.png) und [auf der GX12](https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.1.0/images/screenshots/apmon-sw-gx12-fc-profile-betaflight-en-v1.1.0-2026-11-26-210728.png).
+
+## 3. Werte richtig einordnen
+
+- **Akku und RC-Link:** Spannung, Strom, gemeldeter Akkustand, Verbrauch und Linkqualität erscheinen, sofern FC und ELRS die Werte liefern. LQ allein bestätigt keine FC-Telemetrie.
+- **Flugwerte und HUD:** `STAB` und `ANGL` erscheinen als **ANGLE**, `HOR` als **HORIZON**, `WAIT` als **GPS WAIT** und `!FS!` als **FAILSAFE**. Für Standard-Betaflight-`Ptch` steht in der APMon-Konfiguration `betaflightScale = -1`. Beim Übernehmen einer eigenen Konfiguration diese Einstellung für Standard-`Ptch` übernehmen. Am Boden prüfen, ob der Horizont in die erwartete Richtung reagiert. **HOLD** markiert eine nicht mehr aktuelle Fluglage.
+- **GPS und Höhe:** Siehe [Sensorreferenz](https://github.com/christianbaun/APMon-EdgeTX/wiki/Sensorreferenz-DE). GPS-Tempo und Satellitenzahl können ohne bestätigten Fix vorliegen. Eine aktuelle Position zeigt APMon nur mit einer separat zugeordneten, geprüften Fixquelle. Weder `GPS WAIT` noch `GAlt` bestätigen einen Fix oder Höhe über Home.
+- **ArduPilot-spezifische Funktionen:** APMon leitet Armed-Status nicht aus `FM`, einem Schalter oder RC-Kanal ab. Bestätigter Armed-Status, FC-Meldungen, EKF-Verlauf und Armed-Bilanz sind nicht verfügbar. Einrichtungscheck und bestätigter lokaler Bericht zum Sensorstatus bleiben nutzbar.
+
+Auf der GX15: [Übersicht](https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.1.0/images/screenshots/apmon-color-gx15-overview-en-v1.1.0-2026-11-26-214036.png), [HUD](https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.1.0/images/screenshots/apmon-color-gx15-hud-level-en-v1.1.0-2026-11-26-214039.png) und [Diagnose](https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.1.0/images/screenshots/apmon-color-gx15-diagnostics-en-v1.1.0-2026-11-26-214052.png). Die dort sichtbaren **14/16 gültigen Quellen** gelten für diesen Aufbau, nicht als Mindestwert.

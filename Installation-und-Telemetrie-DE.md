@@ -1,8 +1,8 @@
-# APMon — Installation und Telemetrie-Einrichtung
+# ArduPilot + ExpressLRS im MAVLink-Modus
 
 [English](https://github.com/christianbaun/APMon-EdgeTX/wiki/Installation-and-Telemetry-EN)
 
-Diese Anleitung gilt für **APMon 1.0.0 mit ArduPilot und ExpressLRS im MAVLink-Modus**. Referenz sind **EdgeTX 2.12.5 und ExpressLRS 4.1.0**. APMon liest Telemetrie direkt auf dem Sender und ändert keine Modell- oder FC-Einstellungen. Es ist keine Flugfreigabe.
+Diese Anleitung gilt für **ArduPilot und ExpressLRS im MAVLink-Modus**. Referenz sind **EdgeTX 2.12.5 und ExpressLRS 4.1.0**. Ab APMon 1.1.0 für diesen Aufbau das Profil **ArduPilot** eingestellt lassen. Zur Installation siehe [Schnellstart](https://github.com/christianbaun/APMon-EdgeTX/wiki/Schnellstart-DE). Für Betaflight gibt es eine [eigene CRSF-Anleitung](https://github.com/christianbaun/APMon-EdgeTX/wiki/Betaflight-CRSF-DE). Diese Seite macht keine Aussage zur Unterstützung von ArduPilot über direktes CRSF.
 
 ## 1. ArduPilot und ExpressLRS einrichten
 
@@ -30,10 +30,8 @@ Die Gruppen können weitere Nachrichten enthalten. Die Tabelle nennt die für di
 ## 2. Sensoren suchen und APMon auf dem Sender installieren
 
 1. In EdgeTX das **gewünschte Modell → Telemetrie → Neue Sensoren suchen** öffnen, während FC und Empfänger mit Strom versorgt und verbunden sind. Nach der Erkennung die Suche beenden. Zuerst nach aktuellen Daten für `RQly`, `FM`, `Roll`, `Ptch` und Akku suchen. Das Modell am Boden leicht neigen und prüfen, ob sich `Roll` und `Ptch` ändern.
-2. [APMon-SW.zip oder APMon-COLOR.zip](https://github.com/christianbaun/APMon-EdgeTX/releases/latest) von GitHub laden. SW ist für unterstützte Schwarzweißsender, COLOR für unterstützte Farbsender. Eine angepasste `/SCRIPTS/APMON/config.lua` vor dem Update sichern. Das vollständige ZIP **direkt ins Stammverzeichnis der SD-Karte** entpacken, ohne zusätzlichen Paketordner. Alte `.luac`-Dateien der aktualisierten APMon-Module entfernen, die Karte auswerfen und den Sender neu starten.
-3. **SW:** Unter **Modell → Anzeige/Display** einen Telemetriebildschirm auf **Script → APMon** setzen und diesen öffnen. **COLOR:** Unter **Bildschirmeinstellungen → Widgets einrichten** APMon einer Zone mit mindestens **440 × 252 px** zuweisen. Das Widget für Menü und HUD im Vollbild öffnen. Im EdgeTX-Layout **App mode** reicht unter 2.12.5 ein langer Druck auf **ENTER**.
-4. **Optional SYS → Tools:** Die ZIPs auf [`main`](https://github.com/christianbaun/APMon-EdgeTX/tree/main) enthalten `/SCRIPTS/TOOLS/APMon.lua`. In den ursprünglichen v1.0.0-Release-Downloads fehlt die Datei. Mit einem Paket, das sie enthält, bei aktivem Modell **SYS → Tools → APMon** öffnen. Nur für Bodentests nutzen. EdgeTX setzt dabei andere Lua-Skripte einschließlich Lua-Mischerskripten aus. Für Hintergrundüberwachung die Telemetrieseite des Modells bzw. das Widget verwenden.
-5. **APMon-Menü → Telemetrie-Diagnose → Einrichtungscheck** öffnen. Auf SW das Menü mit **ENTER** öffnen, auf COLOR in der interaktiven Ansicht über **Menü** oder **ENTER**. Der Check zeigt konfigurierte Namen, erkannte oder akzeptierte Quellen und Hinweise bei fehlenden, ungültigen oder veralteten Werten.
+2. APMon gemäß [Schnellstart am Sender](https://github.com/christianbaun/APMon-EdgeTX/wiki/Schnellstart-DE) installieren und öffnen. **ArduPilot** als Flugcontroller-Profil eingestellt lassen.
+3. **APMon-Menü → Telemetrie-Diagnose → Einrichtungscheck** öffnen. Ab APMon 1.2.0 zeigt Seite **1/9** das Profil, einen Befund und den **nächsten Schritt**. Die Detailseiten zeigen konfigurierte Namen und erkannte oder akzeptierte Quellen. Siehe [Fehlersuche](https://github.com/christianbaun/APMon-EdgeTX/wiki/Fehlersuche-DE) und [Sensorreferenz](https://github.com/christianbaun/APMon-EdgeTX/wiki/Sensorreferenz-DE).
 
 **Erfolgreiche Sensorsuche auf der RadioMaster Zorro.** Die englische EdgeTX-Liste zeigt jetzt `Ptch` und `Roll` in Radiant und Akkudaten als `RxBt`, `Curr`, `Capa` und `Bat%`. Danach die Suche mit **Stop** beenden. In dieser Aufnahme steht `Sats` noch auf `0`, daher ist noch kein GPS-Fix zu erwarten.
 
