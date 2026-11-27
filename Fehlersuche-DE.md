@@ -14,9 +14,11 @@ Unter **APMon → Telemetrie-Diagnose → Einrichtungscheck** beginnen. Ab APMon
 | FC-Status in ArduPilot fehlt oder ist veraltet | Profil **ArduPilot**, ELRS MAVLink und ArduPilot-Passthrough prüfen. Nach einem Neustart ohne Bodenstation erneut testen. Andere Leser der CRSF-Rohdaten wie Yaapu oder das ELRS-Konfigurationstool für den Test schließen. |
 | FC-Status, FC-Text oder Armed-Bilanz in Betaflight nicht verfügbar | Das ist erwartetes Verhalten. Das Profil liest Standardsensoren und leitet Armed-Status oder FC-Meldungen nicht aus Modustext oder Schalterstellungen ab. |
 
-| Unvollständige Sensorsuche auf der Zorro | Gültige Sensoren ohne Passthrough auf der GX15 |
+Zwei Beispiele mit **APMon 1.2.0 auf der GX15**. Im Betaflight-Beispiel fehlen akzeptierte FC-Sensorwerte. Im ArduPilot-Beispiel sind die Basiswerte vorhanden. Das ist keine Flugfreigabe. Beide Aufnahmen zeigen die englische Oberfläche.
+
+| Betaflight: EdgeTX-Sensorliste prüfen | ArduPilot: Basiswerte vorhanden |
 | --- | --- |
-| <img src="https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/zorro-edgetx-partial-discovery.png" width="384" alt="Englische EdgeTX-Sensorsuche mit Funkwerten und Flugmodus"> | ![Englische Betaflight-Diagnose mit gültigen Sensoren und nicht verfügbarem FC-Passthrough](https://raw.githubusercontent.com/christianbaun/APMon-EdgeTX/v1.1.0/images/screenshots/apmon-color-gx15-diagnostics-en-v1.1.0-2026-11-26-214052.png) |
+| ![Betaflight-Einrichtungscheck ohne FC-Sensorwerte und mit Hinweis auf die EdgeTX-Sensorliste](https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-color-gx15-setup-check-next-step-betaflight-en-v1.2.0-2026-11-27-120319.png) | ![ArduPilot-Einrichtungscheck mit vorhandenen Basiswerten und dem Hinweis, bei Bedarf die Details zu prüfen](https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-color-gx15-setup-check-next-step-ardupilot-en-v1.2.0-2026-11-27-120611.png) |
 
 Die EdgeTX-Seite **Telemetrie** grenzt den Fehler ein: Fehlt dort ein aktueller FC-Wert, helfen andere APMon-Aliasse nicht. Wenn EdgeTX ihn zeigt, in der [Sensorreferenz](https://github.com/christianbaun/APMon-EdgeTX/wiki/Sensorreferenz-DE) nachschauen, wie APMon ihn interpretiert.
 
