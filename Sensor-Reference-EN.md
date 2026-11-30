@@ -6,7 +6,7 @@ Both profiles read discovered EdgeTX sensors. [ArduPilot + ELRS MAVLink](https:/
 
 | Default source | Unit or content | APMon use |
 | --- | --- | --- |
-| `RxBt` / `Curr` | V / A | Pack voltage and current on the dashboard and HUD. Check that `RxBt` is the flight-pack voltage, not BEC or receiver voltage. |
+| `RxBt` / `Curr` | V / A | Battery voltage and current on the dashboard and HUD. Check that `RxBt` is the intended battery source, not BEC or receiver voltage. Betaflight can report pack voltage or mean cell voltage. [Choose the type in APMon](https://github.com/christianbaun/APMon-EdgeTX/wiki/Betaflight-CRSF-EN#3-interpret-the-readings). |
 | `Bat%` / `Capa` | % / consumed mAh | Percentage reported by the FC and charge used. APMon does not estimate percentage from voltage. |
 | `RQly` | % | RC link quality. It does not indicate that FC telemetry works. |
 | `FM` | mode text | Displayed flight mode. Betaflight abbreviations are translated in its profile. Neither the mode nor a switch position confirms armed state. |

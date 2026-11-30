@@ -6,7 +6,7 @@ Beide Profile lesen erkannte EdgeTX-Sensoren. [ArduPilot + ELRS MAVLink](https:/
 
 | Standardquelle | Einheit oder Inhalt | Verwendung in APMon |
 | --- | --- | --- |
-| `RxBt` / `Curr` | V / A | Flugakkuspannung und Strom in Übersicht und HUD. Prüfen, ob `RxBt` die Flugakkuspannung statt BEC- oder Empfängerspannung liefert. |
+| `RxBt` / `Curr` | V / A | Akkuspannung und Strom in Übersicht und HUD. Prüfen, ob `RxBt` vom Flugakku statt vom BEC oder Empfänger stammt. Betaflight kann Packspannung oder Zellmittel melden. [Spannungsart in APMon wählen](https://github.com/christianbaun/APMon-EdgeTX/wiki/Betaflight-CRSF-DE#3-werte-richtig-einordnen). |
 | `Bat%` / `Capa` | % / verbrauchte mAh | Vom FC gemeldeter Akkustand und Verbrauch. APMon schätzt den Akkustand nicht aus der Spannung. |
 | `RQly` | % | RC-Linkqualität. Sie bestätigt keine funktionierende FC-Telemetrie. |
 | `FM` | Modustext | Angezeigter Flugmodus. Betaflight-Kürzel werden im Betaflight-Profil umgeschrieben. Weder Modustext noch Schalterstellung bestätigen Armed-Status. |
