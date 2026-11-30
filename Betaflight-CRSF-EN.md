@@ -24,6 +24,8 @@ On the intended EdgeTX model, open **Model → Telemetry → Discover new sensor
 
 ## 3. Interpret the readings
 
+**Battery voltage in APMon 1.4.0:** Check `get report_cell_voltage` in the Betaflight Configurator CLI, then open **APMon → Menu → Battery**, below **Flight Controller**. Choose **Pack voltage** for `OFF` or **Cell avg** for `ON`. Enter the cell count only when APMon should calculate a mean from the pack voltage. Select **Save** to apply it to the active EdgeTX model. [TX15 example with a 3S pack](https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-color-tx15-battery-setup-betaflight-3s-en-v1.4.0-2026-11-30-112741.png).
+
 - **Battery and link:** voltage, current, reported percentage, consumed mAh and link quality when the FC and ELRS provide them. LQ alone does not prove FC telemetry.
 - **Flight data and HUD:** `STAB` and `ANGL` appear as **ANGLE**, `HOR` as **HORIZON**, `WAIT` as **GPS WAIT** and `!FS!` as **FAILSAFE**. Standard Betaflight `Ptch` uses `betaflightScale = -1` in the default config. Merge that setting if you restore a custom config that uses standard `Ptch`. Verify the horizon moves in the expected direction. **HOLD** indicates an attitude that is no longer live.
 - **GPS and height:** see the [sensor reference](https://github.com/christianbaun/APMon-EdgeTX/wiki/Sensor-Reference-EN). GPS speed and satellite count can be available without a verified fix. APMon needs a separately mapped, verified fix source to present coordinates as a live position. Neither `GPS WAIT` nor `GAlt` establishes a fix or height above Home.

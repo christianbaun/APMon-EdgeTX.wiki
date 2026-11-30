@@ -24,6 +24,8 @@ Im gewünschten EdgeTX-Modell **Modell → Telemetrie → Neue Sensoren suchen**
 
 ## 3. Werte richtig einordnen
 
+**Akkuspannung ab APMon 1.4.0:** Im Betaflight-Configurator mit `get report_cell_voltage` nachsehen. Dann **APMon → Menü → Akku** unterhalb von **Flugcontroller** öffnen. Für `OFF` **Packspannung** wählen, für `ON` **Zell-MW**. Die Zellenzahl nur eintragen, wenn APMon aus der Packspannung ein Zellmittel berechnen soll. **Speichern** übernimmt die Einstellung für das aktive EdgeTX-Modell. [TX15-Beispiel mit einem 3S-Akku](https://raw.githubusercontent.com/wiki/christianbaun/APMon-EdgeTX/images/apmon-color-tx15-battery-setup-betaflight-3s-de-v1.4.0-2026-11-30-112756.png).
+
 - **Akku und RC-Link:** Spannung, Strom, gemeldeter Akkustand, Verbrauch und Linkqualität erscheinen, sofern FC und ELRS die Werte liefern. LQ allein bestätigt keine FC-Telemetrie.
 - **Flugwerte und HUD:** `STAB` und `ANGL` erscheinen als **ANGLE**, `HOR` als **HORIZON**, `WAIT` als **GPS WAIT** und `!FS!` als **FAILSAFE**. Für Standard-Betaflight-`Ptch` steht in der APMon-Konfiguration `betaflightScale = -1`. Beim Übernehmen einer eigenen Konfiguration diese Einstellung für Standard-`Ptch` übernehmen. Am Boden prüfen, ob der Horizont in die erwartete Richtung reagiert. **HOLD** markiert eine nicht mehr aktuelle Fluglage.
 - **GPS und Höhe:** Siehe [Sensorreferenz](https://github.com/christianbaun/APMon-EdgeTX/wiki/Sensorreferenz-DE). GPS-Tempo und Satellitenzahl können ohne bestätigten Fix vorliegen. Eine aktuelle Position zeigt APMon nur mit einer separat zugeordneten, geprüften Fixquelle. Weder `GPS WAIT` noch `GAlt` bestätigen einen Fix oder Höhe über Home.
